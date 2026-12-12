@@ -161,7 +161,7 @@
   }
   function install(){
     if(!deferred){ openSheet(false); return }
-    deferred.prompt();
+    try{ var r = deferred.prompt(); if(r && r.catch) r.catch(function(){ openSheet(false) }) }catch(x){ openSheet(false); return }
     deferred.userChoice.then(function(){ deferred = null; refreshBtn(); tell(); closeSheet() });
   }
   window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferred = e; refreshBtn(); tell() });
@@ -170,7 +170,7 @@
     if(!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(e.origin)) return;
     var d = e.data || {};
     if(d.jn === "hello"){ inner = e.source; tell() }
-    if(d.jn === "install"){ inner = e.source; install() }
+    if(d.jn === "install"){ inner = e.source; openSheet(false) }   // 포털 안 버튼은 먼저 캐릭터 안내창을 띄우고, 거기 버튼으로 설치
   });
   $("ibtn").onclick = install;
   $("s-ok").onclick = install;
