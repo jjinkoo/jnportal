@@ -1,5 +1,5 @@
 // 껍데기 파일만 저장해 두고, 포털 화면(구글)은 항상 새로 불러옵니다.
-const CACHE = "jnportal-v3";
+const CACHE = "jnportal-v4";
 const FILES = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "char-duo.png", "char-yong-wave.png", "char-bong-cheer.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
