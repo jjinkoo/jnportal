@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <link rel="preload" as="image" href="yeosu-night.jpg" media="(min-width:761px)">
 <link rel="preload" as="image" href="yeosu-night-sm.jpg" media="(max-width:760px)">
+<link rel="preload" as="image" href="char-3d.webp">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -117,6 +118,7 @@
   // ▼ Apps Script 웹앱 주소 (재배포로 주소가 바뀌면 여기만 고치면 됩니다)
   var APP_URL = "https://script.google.com/macros/s/AKfycbyGtIl2hw-qr3-tLvoknz6PUwwwMyjuOleA2r2GakeCHm5e8TZn8vkjTVDRCmgjwNFs/exec";
   var $ = function(id){return document.getElementById(id)};
+  var T = window.__jnT = {};   // 로딩 시간 기록(ms): start 요청, ready 포털 준비, load 구글 화면 완료, shown 화면 표시
   var timer;
   function show(id){["loading","slow","offline"].forEach(function(k){$(k).classList.toggle("hidden",k!==id)})}
   function load(){
@@ -124,15 +126,16 @@
     show("loading");
     clearTimeout(timer);
     timer = setTimeout(function(){ show("slow") }, 15000);
-    $("app").src = APP_URL;
+    $("app").src = APP_URL; T.start = Math.round(performance.now());
   }
-  // 포털이 배경 사진까지 준비됐다고 알려 오면(ready) 로딩 화면을 걷습니다. 예전 버전 포털이면 3.5초 뒤에 걷습니다.
+  // 포털이 배경 사진까지 준비됐다고 알려 오면(ready) 로딩 화면을 걷습니다. 신호가 없으면 구글 화면이 다 뜬 뒤 1.2초 안에 걷습니다.
   var readyTimer;
-  function reveal(){ clearTimeout(timer); clearTimeout(readyTimer); show(null) }
+  function reveal(){ clearTimeout(timer); clearTimeout(readyTimer); if(!T.shown) T.shown = Math.round(performance.now()); show(null) }
   $("app").addEventListener("load", function(){
     if(!$("app").src) return;
+    T.load = Math.round(performance.now());
     clearTimeout(timer); clearTimeout(readyTimer);
-    readyTimer = setTimeout(reveal, 3500);
+    readyTimer = setTimeout(reveal, 1200);
   });
   window.addEventListener("offline", function(){show("offline")});
   window.addEventListener("online", load);
@@ -184,7 +187,7 @@
     if(!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(e.origin)) return;
     var d = e.data || {};
     if(d.jn === "hello"){ inner = e.source; tell() }
-    if(d.jn === "ready"){ reveal() }
+    if(d.jn === "ready"){ if(!T.ready) T.ready = Math.round(performance.now()); reveal() }
     if(d.jn === "install"){ inner = e.source; openSheet(false) }   // 포털 안 버튼은 먼저 캐릭터 안내창을 띄우고, 거기 버튼으로 설치
   });
   $("ibtn").onclick = install;
