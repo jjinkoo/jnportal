@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전남형청년창업사관학교 입교생 포털</title>
+<meta name="description" content="전남대학교 여수창업보육센터 전남형청년창업사관학교 입교생 포털">
+<meta name="theme-color" content="#0b4a7d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="입교생 포털">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f3f6fa;color:#1f2a37}
+  header{display:flex;align-items:center;gap:10px;padding:10px 16px;background:linear-gradient(90deg,#0e5a96,#082a54);color:#fff}
+  header img{width:32px;height:32px;border-radius:8px}
+  header small{display:block;opacity:.85;font-size:12px}
+  header h1{margin:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header>div{min-width:0;flex:1}
+  @media (max-width:480px){header h1{font-size:15px}}
+  #wrap{position:relative;height:calc(100% - 56px)}
+  iframe{border:0;width:100%;height:100%;display:block;background:#fff}
+  .state{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:#f3f6fa}
+  .hidden{display:none}
+  button{border:0;border-radius:8px;padding:10px 18px;font-size:15px;background:#0b4a7d;color:#fff;cursor:pointer}
+  /* 포털이 열리기 전 먼저 보여 주는 껍데기 화면 */
+  #loading{padding:0;flex-direction:row;align-items:stretch;justify-content:stretch;gap:0;text-align:left}
+  .sk-side{flex:1;padding:48px 40px;color:#fff;background:linear-gradient(160deg,#0e5a96,#082a54)}
+  .sk-side small{opacity:.85;font-size:13px}
+  .sk-side h2{margin:18px 0 12px;font-size:32px;line-height:1.3}
+  .sk-side p{margin:0;opacity:.9;font-size:15px;line-height:1.6}
+  .sk-main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;background:#fff}
+  .sk-card{width:100%;max-width:380px}
+  .bar{height:44px;border-radius:10px;background:linear-gradient(90deg,#eef2f7 25%,#f7f9fc 50%,#eef2f7 75%);background-size:200% 100%;animation:sh 1.3s infinite}
+  .bar.sm{height:14px;width:40%;margin-bottom:8px}
+  .bar+.bar{margin-top:12px}
+  .sk-msg{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:14px;color:#52606d}
+  @keyframes sh{to{background-position:-200% 0}}
+  .spin{width:18px;height:18px;border:3px solid #d5e2ef;border-top-color:#0b4a7d;border-radius:50%;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  @media (max-width:760px){
+    #loading{flex-direction:column}
+    .sk-side{flex:none;padding:28px 22px}
+    .sk-side h2{font-size:24px}
+    .sk-main{align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+<header>
+  <img src="icon-192.png" alt="">
+  <div><small>전남대학교 여수창업보육센터</small><h1>전남형청년창업사관학교 입교생 포털</h1></div>
+</header>
+<div id="wrap">
+  <iframe id="app" title="전남형청년창업사관학교 입교생 포털" allow="clipboard-write"></iframe>
+  <div id="loading" class="state">
+    <div class="sk-side">
+      <small>전남형청년창업사관학교 입교생 포털</small>
+      <h2>여수에서 시작한 청년 창업,<br>입교부터 졸업까지 한곳에서</h2>
+      <p>공지·추천 사업, 출석 문의, 사업비 사전확인, 실적 보고, 증빙 제출을 한곳에서 처리합니다.</p>
+    </div>
+    <div class="sk-main">
+      <div class="sk-card">
+        <div class="bar"></div>
+        <div style="height:18px"></div>
+        <div class="bar sm"></div><div class="bar"></div>
+        <div style="height:6px"></div>
+        <div class="bar sm"></div><div class="bar"></div>
+        <div class="sk-msg"><div class="spin"></div>포털을 여는 중입니다…</div>
+      </div>
+    </div>
+  </div>
+  <div id="slow" class="state hidden"><p>화면이 늦게 열리고 있어요.<br>잠시 뒤 다시 시도해 주세요.</p><button onclick="load()">다시 시도</button></div>
+  <div id="offline" class="state hidden"><p>인터넷 연결을 확인해 주세요.</p><button onclick="load()">다시 시도</button></div>
+</div>
+<script>
+  // ▼ Apps Script 웹앱 주소 (재배포로 주소가 바뀌면 여기만 고치면 됩니다)
+  var APP_URL = "https://script.google.com/macros/s/AKfycbyGtIl2hw-qr3-tLvoknz6PUwwwMyjuOleA2r2GakeCHm5e8TZn8vkjTVDRCmgjwNFs/exec";
+  var $ = function(id){return document.getElementById(id)};
+  var timer;
+  function show(id){["loading","slow","offline"].forEach(function(k){$(k).classList.toggle("hidden",k!==id)})}
+  function load(){
+    if(!navigator.onLine){show("offline");return}
+    show("loading");
+    clearTimeout(timer);
+    timer = setTimeout(function(){ show("slow") }, 15000);
+    $("app").src = APP_URL;
+  }
+  $("app").addEventListener("load", function(){
+    if(!$("app").src) return;
+    clearTimeout(timer); show(null);
+  });
+  window.addEventListener("offline", function(){show("offline")});
+  window.addEventListener("online", load);
+  load();
+  if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
+</script>
+</body>
+</html>
