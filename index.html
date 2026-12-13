@@ -61,7 +61,8 @@
     #loading{flex-direction:column}
     .sk-side{flex:none;padding:28px 22px 120px;background-image:linear-gradient(180deg,rgba(4,20,44,.72) 0%,rgba(4,20,44,.45) 40%,rgba(4,20,44,.18) 70%,rgba(4,16,30,.55) 100%),url(yeosu-night-sm.jpg)}
     .sk-side h2{font-size:24px}
-    .sk-main{align-items:flex-start}
+    .sk-main{align-items:flex-start;order:-1;flex:1}
+    .sk-side{display:none}
   }
   /* 앱 설치 안내(용비·봉비) */
   #ibtn{flex:none;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);padding:6px 12px;font-size:13px;border-radius:999px}
@@ -145,6 +146,9 @@
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var inApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua);
   var mobile = ios || /Android/i.test(ua);
+  // 안드로이드에서 크롬이 아닌 브라우저(엣지 등)로 설치하면 아이콘에 그 브라우저 로고가 붙습니다. 크롬으로 안내합니다.
+  var otherAndroid = /Android/i.test(ua) && !inApp && (/EdgA|SamsungBrowser|Whale|OPR|Firefox|YaBrowser|; wv\)/i.test(ua) || !/Chrome\//.test(ua));
+  var CHROME_URL = "intent://" + location.host + location.pathname + "#Intent;scheme=https;package=com.android.chrome;end";
   function standalone(){ return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true }
   function state(){ return {jnShell:1, standalone:standalone(), ios:ios, canPrompt:!!deferred, inApp:inApp} }
   function tell(){ if(inner) try{ inner.postMessage(state(), "*") }catch(x){} }
@@ -153,11 +157,16 @@
   function steps(list){ $("s-steps").innerHTML = list.map(function(t){return "<li>"+t+"</li>"}).join(""); $("s-steps").classList.remove("hidden") }
   function openSheet(done){
     $("s-steps").classList.add("hidden"); $("s-ok").classList.remove("hidden"); $("s-no").textContent = "나중에";
-    $("s-img").src = "char-duo.png";
+    $("s-img").src = "char-duo.png"; $("s-ok").onclick = install;
     if(done){
       $("s-img").src = "char-bong-cheer.png"; $("s-title").textContent = "설치 완료! 반가워요";
       $("s-text").textContent = "이제 홈 화면의 '입교생 포털' 아이콘(용비·봉비)으로 열어 주세요.";
       $("s-ok").classList.add("hidden"); $("s-no").textContent = "닫기";
+    } else if(otherAndroid){
+      $("s-img").src = "char-yong-wave.png"; $("s-title").textContent = "크롬에서 설치해 주세요";
+      $("s-text").textContent = "지금 브라우저(엣지 등)로 설치하면 아이콘에 그 브라우저 로고가 붙어요. 크롬에서 설치하면 용비·봉비 아이콘만 깔끔하게 생겨요.";
+      steps(["아래 '크롬으로 열기'를 누르고, 크롬에서 '앱 설치'를 누르세요", "이미 로고가 붙은 아이콘이 있다면 길게 눌러 삭제해 주세요"]);
+      $("s-ok").textContent = "크롬으로 열기"; $("s-ok").onclick = function(){ location.href = CHROME_URL };
     } else if(deferred){
       $("s-title").textContent = "용비·봉비와 함께 앱으로 쓰세요";
       $("s-text").textContent = "홈 화면에 아이콘이 생겨, 문자를 찾지 않아도 한 번에 열립니다.";
@@ -175,7 +184,7 @@
     $("sheet").classList.remove("hidden"); $("dim").classList.remove("hidden");
   }
   function install(){
-    if(!deferred){ openSheet(false); return }
+    if(!deferred || otherAndroid){ openSheet(false); return }
     try{ var r = deferred.prompt(); if(r && r.catch) r.catch(function(){ openSheet(false) }) }catch(x){ openSheet(false); return }
     deferred.userChoice.then(function(){ deferred = null; refreshBtn(); tell(); closeSheet() });
   }
