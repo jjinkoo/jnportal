@@ -11,7 +11,8 @@
 <meta name="apple-mobile-web-app-title" content="입교생 포털">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
-<link rel="preload" as="image" href="yeosu-night.jpg" media="(min-width:761px)">
+<link rel="preload" as="image" href="yeosu-night.jpg" media="(min-width:761px) and (max-width:1699px) and (max-resolution:1.49dppx)">
+<link rel="preload" as="image" href="yeosu-night-xl.jpg" media="(min-width:1700px),(min-width:761px) and (min-resolution:1.5dppx)">
 <link rel="preload" as="image" href="yeosu-night-sm.jpg" media="(max-width:760px)">
 <link rel="preload" as="image" href="char-3d.webp">
 <link rel="manifest" href="manifest.json">
@@ -56,6 +57,17 @@
     .sk-msg{color:#9fb3c8}
     .spin{border-color:#22344f;border-top-color:#7cc7ff}
     .state{background:#0a1626;color:#dbe6f2}
+  }
+  /* PC: 대교 사진을 로그인 쪽까지 한 장으로 (포털과 같게) */
+  @media (min-width:761px){
+    #loading{background:linear-gradient(90deg,rgba(4,20,44,.30),rgba(4,20,44,.10) 45%,rgba(4,16,30,.35) 70%,rgba(4,16,30,.62)),url(yeosu-night.jpg) center 60%/cover no-repeat,#022f5a}
+    .sk-side{background:linear-gradient(180deg,rgba(4,20,44,.55),rgba(4,20,44,.18) 45%,rgba(4,16,30,.45))}
+    .sk-main{background:none!important}
+    .bar{background:linear-gradient(90deg,rgba(255,255,255,.16) 25%,rgba(255,255,255,.26) 50%,rgba(255,255,255,.16) 75%)!important;background-size:200% 100%!important}
+    .sk-msg{color:#dbe6f5!important}
+  }
+  @media (min-width:1700px),(min-width:761px) and (min-resolution:1.5dppx){
+    #loading{background-image:linear-gradient(90deg,rgba(4,20,44,.30),rgba(4,20,44,.10) 45%,rgba(4,16,30,.35) 70%,rgba(4,16,30,.62)),url(yeosu-night-xl.jpg)}
   }
   @media (max-width:760px){
     #loading{flex-direction:column}
