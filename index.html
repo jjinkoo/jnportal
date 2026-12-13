@@ -148,6 +148,7 @@
   var mobile = ios || /Android/i.test(ua);
   // 안드로이드에서 크롬이 아닌 브라우저(엣지 등)로 설치하면 아이콘에 그 브라우저 로고가 붙습니다. 크롬으로 안내합니다.
   var otherAndroid = /Android/i.test(ua) && !inApp && (/EdgA|SamsungBrowser|Whale|OPR|Firefox|YaBrowser|; wv\)/i.test(ua) || !/Chrome\//.test(ua));
+  var toChrome = /Android/i.test(ua) && (otherAndroid || inApp);
   var CHROME_URL = "intent://" + location.host + location.pathname + "#Intent;scheme=https;package=com.android.chrome;end";
   function standalone(){ return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true }
   function state(){ return {jnShell:1, standalone:standalone(), ios:ios, canPrompt:!!deferred, inApp:inApp} }
@@ -162,11 +163,6 @@
       $("s-img").src = "char-bong-cheer.png"; $("s-title").textContent = "설치 완료! 반가워요";
       $("s-text").textContent = "이제 홈 화면의 '입교생 포털' 아이콘(용비·봉비)으로 열어 주세요.";
       $("s-ok").classList.add("hidden"); $("s-no").textContent = "닫기";
-    } else if(otherAndroid){
-      $("s-img").src = "char-yong-wave.png"; $("s-title").textContent = "크롬에서 설치해 주세요";
-      $("s-text").textContent = "지금 브라우저(엣지 등)로 설치하면 아이콘에 그 브라우저 로고가 붙어요. 크롬에서 설치하면 용비·봉비 아이콘만 깔끔하게 생겨요.";
-      steps(["아래 '크롬으로 열기'를 누르고, 크롬에서 '앱 설치'를 누르세요", "이미 로고가 붙은 아이콘이 있다면 길게 눌러 삭제해 주세요"]);
-      $("s-ok").textContent = "크롬으로 열기"; $("s-ok").onclick = function(){ location.href = CHROME_URL };
     } else if(deferred){
       $("s-title").textContent = "용비·봉비와 함께 앱으로 쓰세요";
       $("s-text").textContent = "홈 화면에 아이콘이 생겨, 문자를 찾지 않아도 한 번에 열립니다.";
@@ -184,30 +180,25 @@
     $("sheet").classList.remove("hidden"); $("dim").classList.remove("hidden");
   }
   function install(){
-    if(!deferred || otherAndroid){ openSheet(false); return }
+    if(toChrome){ location.href = CHROME_URL; return }   // 안내창 없이 바로 크롬으로
+    if(!deferred){ openSheet(false); return }
     try{ var r = deferred.prompt(); if(r && r.catch) r.catch(function(){ openSheet(false) }) }catch(x){ openSheet(false); return }
     deferred.userChoice.then(function(){ deferred = null; refreshBtn(); tell(); closeSheet() });
   }
   window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferred = e; refreshBtn(); tell() });
-  window.addEventListener("appinstalled", function(){ deferred = null; refreshBtn(); tell(); openSheet(true) });
+  window.addEventListener("appinstalled", function(){ deferred = null; refreshBtn(); tell(); closeSheet() });
   window.addEventListener("message", function(e){
     if(!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(e.origin)) return;
     var d = e.data || {};
     if(d.jn === "hello"){ inner = e.source; tell() }
     if(d.jn === "ready"){ if(!T.ready) T.ready = Math.round(performance.now()); reveal() }
-    if(d.jn === "install"){ inner = e.source; openSheet(false) }   // 포털 안 버튼은 먼저 캐릭터 안내창을 띄우고, 거기 버튼으로 설치
+    if(d.jn === "install"){ inner = e.source; install() }   // 포털 안 버튼도 안내창 없이 바로 설치
   });
   $("ibtn").onclick = install;
   $("s-ok").onclick = install;
   $("s-no").onclick = function(){ closeSheet(); try{ localStorage.setItem("jnInstallLater", Date.now()) }catch(x){} };
   $("dim").onclick = closeSheet;
   refreshBtn();
-  // 휴대폰에서 처음 열면 한 번 안내 (나중에를 누르면 7일 동안 안 띄움)
-  $("app").addEventListener("load", function(){
-    var later = 0; try{ later = +localStorage.getItem("jnInstallLater") || 0 }catch(x){}
-    if(standalone() || !mobile || Date.now() - later < 7*864e5) return;
-    setTimeout(function(){ if(!standalone() && $("sheet").classList.contains("hidden")) openSheet(false) }, 4000);
-  }, {once:true});
 </script>
 </body>
 </html>
