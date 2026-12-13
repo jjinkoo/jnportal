@@ -31,6 +31,8 @@
   iframe{border:0;width:100%;height:100%;display:block;background:#0a2a52}
   .state{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:#f3f6fa}
   .hidden{display:none!important}
+  #loading{transition:opacity .3s ease}
+  #loading.out{opacity:0;pointer-events:none}
   button{border:0;border-radius:8px;padding:10px 18px;font-size:15px;background:#0b4a7d;color:#fff;cursor:pointer}
   /* 포털이 열리기 전 먼저 보여 주는 껍데기 화면 */
   #loading{overflow:auto;padding:0;flex-direction:row;align-items:stretch;justify-content:stretch;gap:0;text-align:left}
@@ -85,11 +87,7 @@
 <div id="wrap">
   <iframe id="app" title="전남형청년창업사관학교 입교생 포털" allow="clipboard-write"></iframe>
   <div id="loading" class="state">
-    <div class="sk-side">
-      <small>전남형청년창업사관학교 입교생 포털</small>
-      <h2>여수에서 시작한 청년 창업,<br>입교부터 졸업까지 한곳에서</h2>
-      <p>공지·추천 사업, 출석 문의, 사업비 사전확인, 실적 보고, 증빙 제출을 한곳에서 처리합니다.</p>
-    </div>
+    <div class="sk-side" aria-hidden="true"></div>
     <div class="sk-main">
       <div class="sk-card">
         <div class="bar"></div>
@@ -123,19 +121,19 @@
   function show(id){["loading","slow","offline"].forEach(function(k){$(k).classList.toggle("hidden",k!==id)})}
   function load(){
     if(!navigator.onLine){show("offline");return}
-    show("loading");
+    T.shown = 0; show("loading");
     clearTimeout(timer);
     timer = setTimeout(function(){ show("slow") }, 15000);
     $("app").src = APP_URL; T.start = Math.round(performance.now());
   }
-  // 포털이 배경 사진까지 준비됐다고 알려 오면(ready) 로딩 화면을 걷습니다. 신호가 없으면 구글 화면이 다 뜬 뒤 1.2초 안에 걷습니다.
+  // 포털이 배경 사진까지 준비됐다고 알려 오면(ready) 로딩 화면을 걷습니다. 신호가 없으면 구글 화면이 다 뜬 뒤 3초 안에 걷습니다.
   var readyTimer;
-  function reveal(){ clearTimeout(timer); clearTimeout(readyTimer); if(!T.shown) T.shown = Math.round(performance.now()); show(null) }
+  function reveal(){ clearTimeout(timer); clearTimeout(readyTimer); if(T.shown) return; T.shown = Math.round(performance.now()); var l=$("loading"); l.classList.add("out"); setTimeout(function(){ show(null); l.classList.remove("out") }, 320) }
   $("app").addEventListener("load", function(){
     if(!$("app").src) return;
     T.load = Math.round(performance.now());
     clearTimeout(timer); clearTimeout(readyTimer);
-    readyTimer = setTimeout(reveal, 1200);
+    readyTimer = setTimeout(reveal, 3000);
   });
   window.addEventListener("offline", function(){show("offline")});
   window.addEventListener("online", load);
