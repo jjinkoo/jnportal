@@ -153,7 +153,7 @@
   function standalone(){ return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true }
   function state(){ return {jnShell:1, standalone:standalone(), ios:ios, canPrompt:!!deferred, inApp:inApp} }
   function tell(){ if(inner) try{ inner.postMessage(state(), "*") }catch(x){} }
-  function refreshBtn(){ $("ibtn").classList.toggle("hidden", standalone() || !(deferred || mobile)) }
+  function refreshBtn(){ $("ibtn").classList.toggle("hidden", standalone()) }   // 앱으로 연 화면이 아니면 PC·휴대폰 모두 항상 보임
   function closeSheet(){ $("sheet").classList.add("hidden"); $("dim").classList.add("hidden") }
   function steps(list){ $("s-steps").innerHTML = list.map(function(t){return "<li>"+t+"</li>"}).join(""); $("s-steps").classList.remove("hidden") }
   function openSheet(done){
@@ -174,6 +174,10 @@
         steps(["오른쪽 위 메뉴(⋮ 또는 …)를 누르고", "'다른 브라우저로 열기'를 고른 뒤 다시 설치하세요"]) }
       else if(ios){ $("s-text").textContent = "아이폰은 Safari에서 두 번만 누르면 됩니다.";
         steps(["아래쪽 공유 버튼(네모에 위 화살표)을 누르고", "'홈 화면에 추가'를 고르세요"]) }
+      else if(!mobile){ $("s-title").textContent = "PC에 앱으로 설치하는 방법";
+        $("s-text").textContent = "지금은 바로 설치할 수 없어, 브라우저 메뉴에서 설치해 주세요.";
+        if(/Edg\//.test(ua)) steps(["오른쪽 위 ⋯ 메뉴를 누르고", "앱 → '이 사이트를 앱으로 설치'를 고르세요"]);
+        else steps(["주소창 오른쪽 끝의 설치 아이콘(모니터에 화살표)을 누르거나", "오른쪽 위 ⋮ → 전송, 저장, 공유 → '페이지를 앱으로 설치'를 고르세요"]) }
       else { $("s-text").textContent = "이미 설치했다면 홈 화면 아이콘으로 열면 됩니다. 아직이라면:";
         steps(["브라우저 오른쪽 위 메뉴(⋮)를 누르고", "'앱 설치' 또는 '홈 화면에 추가'를 고르세요"]) }
     }
