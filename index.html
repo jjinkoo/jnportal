@@ -140,13 +140,13 @@
     $("app").src = APP_URL; T.start = Math.round(performance.now());
   }
   // 포털이 배경 사진까지 준비됐다고 알려 오면(ready) 로딩 화면을 걷습니다. 신호가 없으면 구글 화면이 다 뜬 뒤 3초 안에 걷습니다.
-  var readyTimer;
+  var readyTimer, held = false;   // 새로고침해서 로그인 화면을 이어 열 때(hold)는 관리자 화면이 준비될 때까지 더 기다림
   function reveal(){ clearTimeout(timer); clearTimeout(readyTimer); if(T.shown) return; T.shown = Math.round(performance.now()); var l=$("loading"); l.classList.add("out"); setTimeout(function(){ show(null); l.classList.remove("out") }, 320) }
   $("app").addEventListener("load", function(){
     if(!$("app").src) return;
     T.load = Math.round(performance.now());
     clearTimeout(timer); clearTimeout(readyTimer);
-    readyTimer = setTimeout(reveal, 3000);
+    readyTimer = setTimeout(reveal, held ? 10000 : 3000);
   });
   window.addEventListener("offline", function(){show("offline")});
   window.addEventListener("online", load);
@@ -207,6 +207,7 @@
     if(!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(e.origin)) return;
     var d = e.data || {};
     if(d.jn === "hello"){ inner = e.source; tell() }
+    if(d.jn === "hold" && !T.shown){ held = true; if(T.load){ clearTimeout(readyTimer); readyTimer = setTimeout(reveal, 10000) } }
     if(d.jn === "ready"){ if(!T.ready) T.ready = Math.round(performance.now()); reveal() }
     if(d.jn === "install"){ inner = e.source; install() }   // 포털 안 버튼도 안내창 없이 바로 설치
   });
