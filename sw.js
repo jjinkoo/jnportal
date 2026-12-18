@@ -1,5 +1,5 @@
 // 껍데기 파일만 저장해 두고, 포털 화면(구글)은 항상 새로 불러옵니다.
-const CACHE = "jnportal-v22";
+const CACHE = "jnportal-v23";
 const FILES = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "char-duo.png", "char-yong-wave.png", "char-bong-cheer.png", "grain.png", "yeosu-night.jpg", "yeosu-night-sm.jpg", "yeosu-night-xl.jpg", "char-3d.webp"];
 const APP_URL = "https://script.google.com/macros/s/AKfycbyGtIl2hw-qr3-tLvoknz6PUwwwMyjuOleA2r2GakeCHm5e8TZn8vkjTVDRCmgjwNFs/exec";
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" }))))); self.skipWaiting(); });

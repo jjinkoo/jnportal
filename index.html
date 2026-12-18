@@ -169,14 +169,15 @@
   function perm(){ try{ return Notification.permission }catch(x){ return "default" } }
   function state(){ return {jnShell:1, standalone:standalone(), ios:ios, canPrompt:!!deferred, inApp:inApp, pushOk:pushOk, perm:pushOk?perm():"", sub:!!subEp} }
   function b64u(s){ s = (s + "===".slice((s.length + 3) % 4)).replace(/-/g, "+").replace(/_/g, "/"); var r = atob(s), o = new Uint8Array(r.length); for(var i=0;i<r.length;i++) o[i] = r.charCodeAt(i); return o }
-  function sendSub(sub){ subEp = sub ? sub.endpoint : ""; if(inner) try{ var st = state(); if(sub) st.pushSub = sub.toJSON(); inner.postMessage(st, "*") }catch(x){} }
+  function sendSub(sub, msg){ subEp = sub ? sub.endpoint : ""; if(inner) try{ var st = state(); if(sub) st.pushSub = sub.toJSON(); if(msg) st.pushMsg = msg; inner.postMessage(st, "*") }catch(x){} }
+  function pushFail(msg){ if(inner) try{ var st = state(); st.pushMsg = msg; inner.postMessage(st, "*") }catch(x){} }
   function curSub(){ return pushOk ? navigator.serviceWorker.ready.then(function(r){ return r.pushManager.getSubscription() }) : Promise.resolve(null) }
   function pushOn(key){
     if(!pushOk || !key) return;
     var go = function(){ return navigator.serviceWorker.ready.then(function(r){
-      return r.pushManager.getSubscription().then(function(s){ return s || r.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64u(key)}) }) }).then(sendSub) };
+      return r.pushManager.getSubscription().then(function(s){ return s || r.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64u(key)}) }) }).then(function(s){ sendSub(s, s ? "ok" : "error:구독 없음") }) };
     var ask = function(){ var q = Notification.requestPermission(); return (q && q.then) ? q : Promise.resolve(perm()) };
-    ask().then(function(p){ if(p === "granted") return go(); tell() }).catch(function(){ tell() });
+    ask().then(function(p){ if(p === "granted") return go(); pushFail(p === "denied" ? "denied" : "dismissed") }).catch(function(x){ pushFail("error:" + ((x && (x.name || x.message)) || x)) });
   }
   if(pushOk) curSub().then(function(s){ subEp = s ? s.endpoint : ""; tell() }).catch(function(){});
   function tell(){ if(inner) try{ inner.postMessage(state(), "*") }catch(x){} }
