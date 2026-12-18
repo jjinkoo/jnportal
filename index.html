@@ -163,7 +163,22 @@
   var toChrome = /Android/i.test(ua) && (otherAndroid || inApp);
   var CHROME_URL = "intent://" + location.host + location.pathname + "#Intent;scheme=https;package=com.android.chrome;end";
   function standalone(){ return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true }
-  function state(){ return {jnShell:1, standalone:standalone(), ios:ios, canPrompt:!!deferred, inApp:inApp} }
+  // ▼ 앱 알림(푸시): 앱을 닫아 둬도 새 공지·보육료·대화가 오면 알림과 아이콘 숫자
+  var pushOk = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  var subEp = "";
+  function perm(){ try{ return Notification.permission }catch(x){ return "default" } }
+  function state(){ return {jnShell:1, standalone:standalone(), ios:ios, canPrompt:!!deferred, inApp:inApp, pushOk:pushOk, perm:pushOk?perm():"", sub:!!subEp} }
+  function b64u(s){ s = (s + "===".slice((s.length + 3) % 4)).replace(/-/g, "+").replace(/_/g, "/"); var r = atob(s), o = new Uint8Array(r.length); for(var i=0;i<r.length;i++) o[i] = r.charCodeAt(i); return o }
+  function sendSub(sub){ subEp = sub ? sub.endpoint : ""; if(inner) try{ var st = state(); if(sub) st.pushSub = sub.toJSON(); inner.postMessage(st, "*") }catch(x){} }
+  function curSub(){ return pushOk ? navigator.serviceWorker.ready.then(function(r){ return r.pushManager.getSubscription() }) : Promise.resolve(null) }
+  function pushOn(key){
+    if(!pushOk || !key) return;
+    var go = function(){ return navigator.serviceWorker.ready.then(function(r){
+      return r.pushManager.getSubscription().then(function(s){ return s || r.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64u(key)}) }) }).then(sendSub) };
+    var ask = function(){ var q = Notification.requestPermission(); return (q && q.then) ? q : Promise.resolve(perm()) };
+    ask().then(function(p){ if(p === "granted") return go(); tell() }).catch(function(){ tell() });
+  }
+  if(pushOk) curSub().then(function(s){ subEp = s ? s.endpoint : ""; tell() }).catch(function(){});
   function tell(){ if(inner) try{ inner.postMessage(state(), "*") }catch(x){} }
   function refreshBtn(){ $("ibtn").classList.toggle("hidden", standalone()) }   // 앱으로 연 화면이 아니면 PC·휴대폰 모두 항상 보임
   function closeSheet(){ $("sheet").classList.add("hidden"); $("dim").classList.add("hidden") }
@@ -211,6 +226,8 @@
     if(d.jn === "ready"){ if(!T.ready) T.ready = Math.round(performance.now()); reveal() }
     if(d.jn === "install"){ inner = e.source; install() }   // 포털 안 버튼도 안내창 없이 바로 설치
     if(d.jn === "badge") badge(d.n);   // 안 본 알림 수 → 앱 아이콘 숫자·창 제목
+    if(d.jn === "push-on"){ inner = e.source; pushOn(d.key) }   // 포털의 [알림 켜기]
+    if(d.jn === "push-sync"){ inner = e.source; curSub().then(sendSub).catch(function(){}) }   // 로그인할 때 이 기기를 그 사람에게 연결
   });
   // ▼ 앱 아이콘 숫자(설치한 앱): 포털이 알려 준 안 본 알림 수(공지·보육료·1:1 대화·요청)
   var baseTitle = document.title;
