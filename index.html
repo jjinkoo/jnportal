@@ -210,7 +210,15 @@
     if(d.jn === "hold" && !T.shown){ held = true; if(T.load){ clearTimeout(readyTimer); readyTimer = setTimeout(reveal, 10000) } }
     if(d.jn === "ready"){ if(!T.ready) T.ready = Math.round(performance.now()); reveal() }
     if(d.jn === "install"){ inner = e.source; install() }   // 포털 안 버튼도 안내창 없이 바로 설치
+    if(d.jn === "badge") badge(d.n);   // 안 본 알림 수 → 앱 아이콘 숫자·창 제목
   });
+  // ▼ 앱 아이콘 숫자(설치한 앱): 포털이 알려 준 안 본 알림 수(공지·보육료·1:1 대화·요청)
+  var baseTitle = document.title;
+  function badge(n){
+    n = Math.max(0, Math.min(99, parseInt(n, 10) || 0));
+    document.title = (n ? "(" + n + ") " : "") + baseTitle;
+    try{ var p = n ? navigator.setAppBadge && navigator.setAppBadge(n) : navigator.clearAppBadge && navigator.clearAppBadge(); if(p && p.catch) p.catch(function(){}) }catch(x){}
+  }
   $("ibtn").onclick = install;
   $("s-ok").onclick = install;
   $("s-no").onclick = function(){ closeSheet(); try{ localStorage.setItem("jnInstallLater", Date.now()) }catch(x){} };
