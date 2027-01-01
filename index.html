@@ -92,11 +92,11 @@
 
   /* ▼ 포털 소개(스크롤 줌인·가로 스크롤). 머리글 [소개] 버튼이나 주소 끝 #intro 로 열립니다. 포털 화면은 뒤에서 그대로 열려 있습니다. */
   #ebtn{flex:none;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);padding:6px 12px;font-size:13px;border-radius:999px}
-  #intro{position:fixed;inset:0;z-index:15;overflow-y:auto;overflow-x:hidden;background:#061a33;color:#f4f7fb;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  #intro{position:fixed;inset:0;z-index:15;overflow-y:auto;overflow-x:hidden;background:#061a33;word-break:keep-all;color:#f4f7fb;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
   #intro .x{position:fixed;top:max(12px,env(safe-area-inset-top));right:14px;z-index:3;display:flex;gap:8px}
   #intro .x button{padding:8px 14px;font-size:14px;border-radius:999px;background:rgba(6,26,51,.62);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
   #intro .x .go{background:#f2b64c;color:#10233d;border-color:#f2b64c;font-weight:700}
-  .in-top{min-height:62vh;display:flex;flex-direction:column;justify-content:flex-end;padding:96px max(6vw,22px) 40px;background:radial-gradient(50% 40% at 85% 0%,rgba(255,196,110,.22),transparent 70%),radial-gradient(45% 45% at 0% 100%,rgba(45,190,180,.16),transparent 70%)}
+  .in-top{min-height:80vh;display:flex;flex-direction:column;justify-content:center;padding:96px max(6vw,22px) 40px;background:radial-gradient(50% 45% at 85% 0%,rgba(255,196,110,.22),transparent 72%),radial-gradient(45% 55% at 0% 90%,rgba(45,190,180,.14),transparent 72%)}
   .in-top small{color:#9fd3e6;font-size:14px;letter-spacing:.02em}
   .in-top h2{margin:14px 0 0;font-size:clamp(30px,5.4vw,68px);line-height:1.18;letter-spacing:-.02em}
   .in-top h2 em{font-style:normal;color:#f2b64c}
@@ -110,7 +110,7 @@
   .zoom .pin{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;display:flex;align-items:center;justify-content:center}
   .zoom .ph{position:absolute;inset:0;clip-path:inset(var(--it,30%) var(--il,28%) round var(--ir,22px));will-change:clip-path}
   .zoom .ph img{width:100%;height:100%;object-fit:cover;object-position:center 60%;transform:scale(var(--is,1.18));will-change:transform;display:block}
-  .zoom .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,20,44,.35),rgba(4,20,44,.05) 45%,rgba(4,16,30,.6));opacity:var(--io,0)}
+  .zoom .ph:after{content:"";position:absolute;inset:0;background:radial-gradient(42% 30% at 50% 50%,rgba(4,16,30,.55),transparent 75%),linear-gradient(180deg,rgba(4,20,44,.35),rgba(4,20,44,.05) 45%,rgba(4,16,30,.6));opacity:var(--io,0)}
   .zoom .t1,.zoom .t2{position:absolute;left:0;right:0;text-align:center;padding:0 22px;font-weight:800;letter-spacing:-.02em;font-size:clamp(24px,4.2vw,54px);line-height:1.2}
   .zoom .t1{top:calc(var(--it,30%) - 1.6em);transform:translateY(var(--ty1,0));opacity:var(--o1,1)}
   .zoom .t2{bottom:calc(var(--it,30%) - 1.6em);transform:translateY(var(--ty2,0));opacity:var(--o1,1);color:#f2b64c}
