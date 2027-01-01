@@ -161,6 +161,63 @@
     .card{scroll-snap-align:start}
     .hs .bar2,.hint i:after{display:none}
   }
+
+  /* ▼ 소개 효과 8종 추가 (1 로고 입자, 2 엑스레이, 4 중력 낙하, 5 글자 섞임, 6 3D 나선, 7 이미지 따라오기, 8 빛의 터널, 9 물결 드러내기). 화면에 보일 때만 움직입니다. */
+  .sec-h{position:absolute;left:0;right:0;top:max(64px,9vh);z-index:2;text-align:center;padding:0 22px;pointer-events:none}
+  .sec-h small{display:block;color:#9fd3e6;font-size:14px}
+  .sec-h h3{margin:8px 0 0;font-size:clamp(24px,3.8vw,46px);letter-spacing:-.02em;line-height:1.2;text-shadow:0 2px 20px rgba(0,0,0,.45)}
+  .sec-h p{margin:10px 0 0;font-size:15px;color:#c9d6e6}
+  .fxc{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .px{position:relative;height:250vh;background:radial-gradient(60% 50% at 50% 55%,#0d3a66,#061a33 70%)}
+  .px .pin,.hy .pin,.sp .pin{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
+  .px .cap{position:absolute;left:0;right:0;bottom:10vh;text-align:center;font-size:clamp(20px,2.6vw,30px);font-weight:800;opacity:var(--pc,0);transform:translateY(calc((1 - var(--pc,0))*16px))}
+  .px .cap span{display:block;margin-top:6px;font-size:15px;font-weight:400;color:#c9d6e6}
+  .hy{position:relative;height:240vh;background:#020914}
+  .hy .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;z-index:1;opacity:var(--hc,0);transform:scale(calc(.92 + var(--hc,0)*.08))}
+  .hy .mid b{font-size:clamp(30px,5.6vw,72px);letter-spacing:-.02em;line-height:1.15;text-shadow:0 0 30px rgba(45,212,191,.35)}
+  .hy .mid span{margin-top:14px;color:#c9d6e6;font-size:16px}
+  .gv{position:relative;height:100vh;height:100dvh;min-height:560px;overflow:hidden;background:linear-gradient(180deg,#0b3358,#0e3d66);touch-action:pan-y}
+  .gv .floor{position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#2dd4bf,#f2b64c)}
+  .gv .bd{position:absolute;left:0;top:0;border-radius:50%;display:grid;place-items:center;text-align:center;will-change:transform;cursor:grab;user-select:none;-webkit-user-select:none;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+  .gv .bd img{width:82%;height:82%;object-fit:contain;pointer-events:none}
+  .gv .bd.ch{background:radial-gradient(circle at 35% 30%,#ffffff,#dbe9f7)}
+  .gv .bd.kw{background:radial-gradient(circle at 35% 30%,#ffd27d,#e9974a);color:#10233d;font-weight:800;font-size:15px}
+  .gv .bd.kw.t{background:radial-gradient(circle at 35% 30%,#7ff0dd,#1aa99a)}
+  .gv .again{position:absolute;right:max(6vw,18px);bottom:28px;z-index:3;background:rgba(6,26,51,.7);border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:14px}
+  .sp{position:relative;height:280vh;background:radial-gradient(70% 60% at 50% 50%,#0d3a66,#061a33 75%)}
+  .sp .stage{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 50%}
+  .sp .ring{position:absolute;left:50%;top:55%;width:0;height:0;transform-style:preserve-3d;will-change:transform;transform:translate3d(0,var(--sy,0px),0) rotateY(var(--sr,0deg))}
+  .sp .tile{position:absolute;width:var(--tw);height:calc(var(--tw)*1.3);left:calc(var(--tw)/-2);top:calc(var(--tw)*-.65);border-radius:16px;overflow:hidden;background:#0a2a52 center/cover no-repeat;border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+  .sp .tile.ch{background:radial-gradient(circle at 50% 35%,#1d5f93,#0a2a52) !important}
+  .sp .tile img{position:absolute;left:10%;top:8%;width:80%;height:70%;object-fit:contain}
+  .sp .tile b{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 12px;font-size:15px;background:linear-gradient(0deg,rgba(4,16,30,.85),transparent)}
+  .sp{--tw:clamp(118px,15vw,190px)}
+  .xr,.lq,.tr{position:relative;height:90vh;min-height:520px;overflow:hidden;touch-action:pan-y;cursor:crosshair;background:#020914}
+  .xr .base,.xr .top{position:absolute;inset:0}
+  .xr img{width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block}
+  .xr .base img{filter:brightness(.55) saturate(.8)}
+  .xr .top{clip-path:circle(var(--r,110px) at var(--x,50%) var(--y,55%));background:#04233d}
+  .xr .top img{filter:grayscale(1) invert(1) contrast(1.35) brightness(1.05);mix-blend-mode:screen;opacity:.9}
+  .xr .top:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(127,240,221,.16) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(127,240,221,.16) 1px,transparent 1px) 0 0/28px 28px,radial-gradient(circle at var(--x,50%) var(--y,55%),rgba(45,212,191,.35),transparent 60%);mix-blend-mode:screen}
+  .xr .lens{position:absolute;left:var(--x,50%);top:var(--y,55%);width:calc(var(--r,110px)*2);height:calc(var(--r,110px)*2);margin:calc(var(--r,110px)*-1) 0 0 calc(var(--r,110px)*-1);border-radius:50%;border:2px solid rgba(127,240,221,.8);box-shadow:0 0 30px rgba(45,212,191,.5),inset 0 0 30px rgba(45,212,191,.35);pointer-events:none}
+  .xr .lens i{position:absolute;left:50%;top:-24px;transform:translateX(-50%);font-style:normal;font-size:12px;color:#7ff0dd;white-space:nowrap;letter-spacing:.08em}
+  .lq .base{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;filter:grayscale(1) brightness(.45) contrast(1.1)}
+  .tr{background:radial-gradient(60% 60% at 50% 50%,#0d3a66,#061a33 75%)}
+  .tr .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;pointer-events:none;z-index:2}
+  .tr .mid b{font-size:clamp(26px,4.4vw,56px);letter-spacing:-.02em;line-height:1.2}
+  .tr .mid span{margin-top:12px;color:#c9d6e6;font-size:15px}
+  .tr .ti{position:absolute;left:0;top:0;width:var(--s,120px);height:var(--s,120px);margin:calc(var(--s,120px)/-2) 0 0 calc(var(--s,120px)/-2);border-radius:16px;object-fit:cover;pointer-events:none;z-index:1;opacity:0;transform:translate3d(var(--tx),var(--ty),0) rotate(var(--rot)) scale(.4);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  .tr .ti.c{object-fit:contain;background:radial-gradient(circle at 50% 35%,#1d5f93,#0a2a52);padding:10px}
+  .tr .ti.on{opacity:1;transform:translate3d(var(--tx),var(--ty),0) rotate(var(--rot)) scale(1);transition:opacity .15s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+  .tr .ti.off{opacity:0;transform:translate3d(var(--tx),var(--ty),0) rotate(var(--rot)) scale(.6) translateY(30px)}
+  .fx-hint{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:13px;color:#8fa6c2;z-index:2;pointer-events:none}
+  @media (max-width:760px){.sec-h{top:64px}.gv .bd.kw{font-size:13px}}
+  @media (prefers-reduced-motion:reduce){
+    .px,.hy,.sp{height:100vh;height:100dvh}
+    .px .pin,.hy .pin,.sp .pin{position:relative}
+    .px .cap,.hy .mid{opacity:1;transform:none}
+    .tr .ti,.tr .ti.on,.tr .ti.off{transition:opacity .4s}
+  }
 </style>
 </head>
 <body>
@@ -192,9 +249,16 @@
   <div class="x"><button type="button" class="go" data-close>포털 열기</button></div>
   <div class="in-top">
     <small>전남대학교 여수창업보육센터 · 전남형청년창업사관학교</small>
-    <h2>여수에서 시작한 청년 창업,<br><em>입교부터 졸업까지</em> 한곳에서</h2>
+    <h2 data-scramble>여수에서 시작한 청년 창업,<br><em>입교부터 졸업까지</em> 한곳에서</h2>
     <p>입교 기업에 필요한 업무를 휴대폰에서 바로 처리합니다. 아래로 내리면서 포털을 둘러보세요.</p>
     <div class="hint"><i></i>아래로 내려 보세요</div>
+  </div>
+  <div class="px" id="fxPx">
+    <div class="pin">
+      <div class="sec-h"><small>전남형청년창업사관학교</small><h3 data-scramble>흩어진 일을 하나로</h3></div>
+      <canvas class="fxc" aria-hidden="true"></canvas>
+      <div class="cap">용비·봉비 포털<span>내리면 모였다가, 더 내리면 다시 흩어져요</span></div>
+    </div>
   </div>
   <div class="zoom" id="zoom">
     <div class="pin">
@@ -202,6 +266,12 @@
       <div class="ph"><img src="yeosu-night.jpg" srcset="yeosu-night-sm.jpg 960w, yeosu-night.jpg 1920w, yeosu-night-xl.jpg 2600w" sizes="100vw" alt="여수 밤바다와 대교 야경" decoding="async"></div>
       <div class="t2">환하게 시작합니다</div>
       <div class="t3"><b>청년 창업의 하루를<br>포털 하나로</b><span>입교생과 센터가 같은 화면을 보며 일합니다</span></div>
+    </div>
+  </div>
+  <div class="hy" id="fxHy">
+    <div class="pin">
+      <canvas class="fxc" aria-hidden="true"></canvas>
+      <div class="mid"><b data-scramble>입교부터 졸업까지<br>빠르게</b><span>내릴수록 속도가 붙어요</span></div>
     </div>
   </div>
   <div class="hs" id="hs">
@@ -219,6 +289,33 @@
       </div>
       <div class="bar2"><b></b></div>
     </div>
+  </div>
+  <div class="gv" id="fxGv">
+    <div class="sec-h"><small>용비·봉비와 포털의 일들</small><h3 data-scramble>하나씩 쌓아 가는 창업</h3><p>공을 눌러 튕겨 보세요</p></div>
+    <div class="floor"></div>
+    <button type="button" class="again">다시 떨어뜨리기</button>
+  </div>
+  <div class="sp" id="fxSp">
+    <div class="pin">
+      <div class="sec-h"><small>여수의 밤과 함께</small><h3 data-scramble>돌아보는 포털 한 바퀴</h3></div>
+      <div class="stage"><div class="ring"></div></div>
+    </div>
+  </div>
+  <div class="xr" id="fxXr">
+    <div class="base"><img src="yeosu-night-sm.jpg" alt="" loading="lazy" decoding="async"></div>
+    <div class="top" aria-hidden="true"><img src="yeosu-night-sm.jpg" alt="" loading="lazy" decoding="async"></div>
+    <div class="lens" aria-hidden="true"><i>X-RAY</i></div>
+    <div class="sec-h"><small>겉모습 너머</small><h3 data-scramble>속까지 들여다보는 지원</h3></div>
+    <div class="fx-hint">사진 위로 마우스나 손가락을 움직여 보세요</div>
+  </div>
+  <div class="lq" id="fxLq">
+    <img class="base" src="yeosu-night-sm.jpg" alt="" loading="lazy" decoding="async">
+    <canvas class="fxc" aria-hidden="true"></canvas>
+    <div class="sec-h"><small>지나간 자리마다</small><h3 data-scramble>색이 살아나는 여수</h3></div>
+    <div class="fx-hint">문지르면 물감처럼 색이 번져요</div>
+  </div>
+  <div class="tr" id="fxTr">
+    <div class="mid"><b data-scramble>용비·봉비가<br>따라다녀요</b><span>마우스나 손가락을 움직여 보세요</span></div>
   </div>
   <div class="in-end"><p>로그인하고 바로 시작하세요.</p><button type="button" data-close>입교생 포털 열기</button></div>
 </section>
@@ -385,11 +482,11 @@
     function tick(){ if(!raf) raf = requestAnimationFrame(frame) }
     function open(){
       lastFocus = document.activeElement;
-      box.classList.remove("hidden"); box.scrollTop = 0; size(); frame(); box.focus({preventScroll:true});
+      box.classList.remove("hidden"); box.scrollTop = 0; size(); frame(); box.focus({preventScroll:true}); if(window.__jnFx) window.__jnFx.open();
       if(location.hash !== "#intro") try{ history.replaceState(null, "", "#intro") }catch(x){}
     }
     function close(){
-      box.classList.add("hidden");
+      box.classList.add("hidden"); if(window.__jnFx) window.__jnFx.close();
       if(location.hash === "#intro") try{ history.replaceState(null, "", location.pathname + location.search) }catch(x){}
       if(lastFocus && lastFocus.focus) lastFocus.focus();
     }
@@ -402,6 +499,199 @@
     var img = zoom.querySelector("img"); if(img && !img.complete) img.addEventListener("load", function(){ size(); tick() });
     if(location.hash === "#intro") open();
     window.__jnIntro = {open:open, close:close};
+  })();
+  // ▼ 소개 효과 8종. 소개 화면이 열려 있고 그 구역이 보일 때만 움직입니다(가볍게).
+  (function(){
+    var box = $("intro"); if(!box) return;
+    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var DPR = Math.min(2, window.devicePixelRatio || 1);
+    var vis = {}, loops = {}, isOpen = false;
+    var clamp = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v };
+    var ease = function(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2 };
+    function prog(el){ return clamp((box.scrollTop - el.offsetTop) / Math.max(1, el.offsetHeight - box.clientHeight)) }
+    function fit(cv){ var r = cv.getBoundingClientRect(), w = Math.max(1, r.width), h = Math.max(1, r.height);
+      if(cv.width !== Math.round(w*DPR) || cv.height !== Math.round(h*DPR)){ cv.width = Math.round(w*DPR); cv.height = Math.round(h*DPR) }
+      var c = cv.getContext("2d"); c.setTransform(DPR,0,0,DPR,0,0); return {c:c, w:w, h:h} }
+    function loadImg(src){ var im = new Image(); im.decoding = "async"; im.src = src; return im }
+    function cover(c, im, w, h, py){ if(!im.complete || !im.naturalWidth) return; var s = Math.max(w/im.naturalWidth, h/im.naturalHeight), dw = im.naturalWidth*s, dh = im.naturalHeight*s; c.drawImage(im, (w-dw)/2, (h-dh)*(py==null?.6:py), dw, dh) }
+    // 포인터(마우스·손가락). 가만히 두면 스스로 천천히 움직입니다.
+    function pointer(el, onMove){
+      var st = {x:.5, y:.55, last:0, auto:true};
+      function set(e){ var r = el.getBoundingClientRect(); st.x = (e.clientX - r.left)/r.width; st.y = (e.clientY - r.top)/r.height; st.last = performance.now(); st.auto = false; if(onMove) onMove(st, e) }
+      el.addEventListener("pointermove", set); el.addEventListener("pointerdown", set);
+      st.tick = function(t){ if(still) return; if(t - st.last > 2200){ st.auto = true; st.x = .5 + .32*Math.sin(t/1700); st.y = .56 + .2*Math.sin(t/1100 + 1); if(onMove) onMove(st, null) } };
+      return st;
+    }
+    var FX = {};
+
+    // 5. 글자 섞임: 제목이 보이면 무작위 글자에서 제자리 글자로 맞춰집니다.
+    var POOL = "가나다라마바사아자차카타파하창업포털여수용봉ABCDEFGHJKLMNPRSTUVWXYZ0123456789#%&*";
+    function scramble(el){
+      if(still || el.__sc) return; el.__sc = 1;
+      var nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+      while((n = w.nextNode())) if(n.nodeValue.trim()) nodes.push({n:n, t:n.nodeValue});
+      var t0 = performance.now(), D = 900;
+      (function step(t){
+        var k = clamp((t - t0)/D), done = k >= 1;
+        nodes.forEach(function(o, j){ var out = "", L = o.t.length;
+          for(var i=0;i<L;i++){ var ch = o.t[i], at = (i/L)*.7 + ((i*37 + j*11) % 10)/33;
+            out += (ch === " " || k >= at) ? ch : POOL[(Math.random()*POOL.length)|0] }
+          o.n.nodeValue = done ? o.t : out });
+        if(!done) requestAnimationFrame(step);
+      })(t0);
+    }
+
+    // 1. 로고 입자: 흩어진 점이 모여 로고가 되고, 더 내리면 다시 폭발합니다.
+    FX.px = (function(){
+      var el = $("fxPx"), cv = el.querySelector("canvas"), im = loadImg("icon-512.png"), P = null, lastW = 0;
+      function build(w, h){
+        var S = Math.round(Math.min(w*.62, h*.48, 380)), o = document.createElement("canvas"); o.width = o.height = S;
+        var x = o.getContext("2d"); x.drawImage(im, 0, 0, S, S); var d = x.getImageData(0,0,S,S).data;
+        var br = d[0], bg = d[1], bb = d[2], step = Math.max(3, Math.round(S/90)); P = [];
+        for(var yy=0; yy<S; yy+=step) for(var xx=0; xx<S; xx+=step){ var i = (yy*S + xx)*4, r = d[i], g = d[i+1], b = d[i+2];
+          if(Math.abs(r-br) + Math.abs(g-bg) + Math.abs(b-bb) < 60) continue;
+          var a = Math.random()*Math.PI*2, far = (Math.max(w,h))*(.5 + Math.random()*.7);
+          P.push({hx:(w-S)/2 + xx, hy:(h-S)/2 + yy - h*.02, dx:Math.cos(a)*far, dy:Math.sin(a)*far, r:Math.random()*2, col:"rgb("+r+","+g+","+b+")", z:step}) }
+        lastW = w;
+      }
+      return {el:el, draw:function(){
+        if(!im.complete || !im.naturalWidth) return;
+        var f = fit(cv), c = f.c; if(!P || Math.abs(f.w - lastW) > 30) build(f.w, f.h);
+        var p = still ? .5 : prog(el), k;   // 0→.42 모임, .42→.6 머묾, .6→1 폭발
+        if(p < .42) k = 1 - ease(p/.42); else if(p < .6) k = 0; else k = ease((p-.6)/.4)*1.15;
+        el.style.setProperty("--pc", clamp(1 - Math.abs(p - .51)/.12).toFixed(3));
+        c.clearRect(0,0,f.w,f.h);
+        for(var i=0;i<P.length;i++){ var q = P[i], wob = k*(1 + q.r*.4), sz = q.z*(1 - k*.5);
+          c.globalAlpha = 1 - clamp(k - .2)*.75; c.fillStyle = q.col; c.fillRect(q.hx + q.dx*wob, q.hy + q.dy*wob, sz, sz) }
+        c.globalAlpha = 1;
+      }, scroll:true};
+    })();
+
+    // 8. 빛의 터널: 별빛이 점점 길어지며 앞으로 쏟아집니다.
+    FX.hy = (function(){
+      var el = $("fxHy"), cv = el.querySelector("canvas"), S = [], N = 420, speed = 1;
+      for(var i=0;i<N;i++) S.push({x:(Math.random()-.5)*2, y:(Math.random()-.5)*2, z:Math.random(), c:i%9===0?"#f2b64c":i%5===0?"#7ff0dd":"#e8f1ff"});
+      return {el:el, loop:true, draw:function(t){
+        var f = fit(cv), c = f.c, w = f.w, h = f.h, p = still ? .5 : prog(el);
+        var want = still ? 0 : .002 + Math.pow(p, 1.6)*.06; speed += (want - speed)*.08;
+        el.style.setProperty("--hc", clamp((p - .3)/.25).toFixed(3));
+        c.fillStyle = "rgba(2,9,20," + (still ? 1 : .35 + .5*(1-p)) + ")"; c.fillRect(0,0,w,h);
+        var cx = w/2, cy = h/2, sc = Math.max(w,h)*.5; c.lineCap = "round";
+        for(var i=0;i<N;i++){ var s = S[i], z0 = s.z; s.z -= speed; if(s.z <= .02){ s.z = 1; s.x = (Math.random()-.5)*2; s.y = (Math.random()-.5)*2; continue }
+          var x1 = cx + s.x/s.z*sc*.5, y1 = cy + s.y/s.z*sc*.5, x0 = cx + s.x/Math.min(1,z0 + speed*3)*sc*.5, y0 = cy + s.y/Math.min(1,z0 + speed*3)*sc*.5;
+          c.strokeStyle = s.c; c.globalAlpha = clamp(1.2 - s.z); c.lineWidth = Math.max(.6, (1 - s.z)*2.4);
+          c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1 + .1, y1 + .1); c.stroke() }
+        c.globalAlpha = 1;
+      }};
+    })();
+
+    // 4. 중력 낙하: 용비·봉비와 포털 기능 공이 떨어져 쌓입니다. 누르면 튕겨요.
+    FX.gv = (function(){
+      var el = $("fxGv"), B = [], run = false, quiet = 0;
+      var items = [["ch","char-yong-wave.png"],["kw","공지"],["ch","char-bong-cheer.png"],["kw t","출석"],["kw","사업비"],["ch","char-duo.png"],["kw t","실적"],["kw","서류"],["kw t","고지서"],["ch","icon-192.png"],["kw","1:1 대화"],["kw t","알림"]];
+      function make(){
+        B.forEach(function(b){ b.n.remove() }); B = [];
+        var W = el.clientWidth, base = Math.max(58, Math.min(96, W/9));
+        items.forEach(function(it, i){
+          var d = document.createElement("div"), r = (it[0] === "ch" ? base*1.15 : base*(.82 + (i%3)*.1))/2;
+          d.className = "bd " + it[0]; d.style.width = d.style.height = (r*2) + "px";
+          if(it[0] === "ch"){ var im = document.createElement("img"); im.src = it[1]; im.alt = ""; d.appendChild(im) } else d.textContent = it[1];
+          el.appendChild(d);
+          var b = {n:d, r:r, x:r + Math.random()*(W - 2*r), y:-r - i*base*.9 - Math.random()*80, vx:(Math.random()-.5)*2, vy:0};
+          d.addEventListener("pointerdown", function(e){ e.preventDefault(); b.vy = -14 - Math.random()*6; b.vx = (Math.random()-.5)*12; wake() });
+          B.push(b);
+        });
+      }
+      function wake(){ run = true; quiet = 0; if(FX.gv.kick) FX.gv.kick() }
+      function step(){
+        var W = el.clientWidth, H = el.clientHeight - 10, moved = 0;
+        for(var i=0;i<B.length;i++){ var b = B[i]; b.vy += .55; b.vx *= .995; b.x += b.vx; b.y += b.vy;
+          if(b.y + b.r > H){ b.y = H - b.r; b.vy *= -.42; b.vx *= .86; if(Math.abs(b.vy) < 1) b.vy = 0 }
+          if(b.x - b.r < 0){ b.x = b.r; b.vx *= -.6 } if(b.x + b.r > W){ b.x = W - b.r; b.vx *= -.6 } }
+        for(var k=0;k<3;k++) for(i=0;i<B.length;i++) for(var j=i+1;j<B.length;j++){
+          var a = B[i], c = B[j], dx = c.x - a.x, dy = c.y - a.y, d = Math.sqrt(dx*dx + dy*dy) || .01, o = a.r + c.r - d;
+          if(o > 0){ var nx = dx/d, ny = dy/d; a.x -= nx*o/2; a.y -= ny*o/2; c.x += nx*o/2; c.y += ny*o/2;
+            var rv = (c.vx - a.vx)*nx + (c.vy - a.vy)*ny; if(rv < 0){ var im = -rv*.55; a.vx -= im*nx; a.vy -= im*ny; c.vx += im*nx; c.vy += im*ny } } }
+        for(i=0;i<B.length;i++){ b = B[i]; moved += Math.abs(b.vx) + Math.abs(b.vy); b.n.style.transform = "translate3d(" + (b.x - b.r).toFixed(1) + "px," + (b.y - b.r).toFixed(1) + "px,0) rotate(" + (b.x*.9).toFixed(0) + "deg)" }
+        quiet = moved < 2 ? quiet + 1 : 0; if(quiet > 90) run = false;
+      }
+      el.querySelector(".again").onclick = function(){ make(); wake() };
+      var started = false;
+      return {el:el, loop:true, enter:function(){ if(!started){ started = true; make(); if(still){ for(var i=0;i<600;i++) step() } else wake() } },
+        draw:function(){ if(run && !still) step() }, running:function(){ return run }};
+    })();
+
+    // 6. 3D 나선 갤러리: 내릴수록 사진이 나선을 따라 돌며 내려옵니다.
+    FX.sp = (function(){
+      var el = $("fxSp"), ring = el.querySelector(".ring"), T = [];
+      var list = [["p","10% 40%","여수 밤바다"],["c","char-yong-wave.png","용비"],["p","40% 55%","대교의 불빛"],["p","75% 50%","케이블카"],["c","char-bong-cheer.png","봉비"],["p","92% 62%","빨간 등대"],["p","55% 85%","물결"],["c","char-duo.png","함께 창업"],["p","25% 70%","돌산 야경"],["p","60% 20%","보름달"],["c","char-3d.webp","용비·봉비"],["p","85% 80%","항구"],["p","5% 88%","바다 위 빛"],["c","icon-192.png","입교생 포털"]];
+      list.forEach(function(it){ var d = document.createElement("div"); d.className = "tile" + (it[0] === "c" ? " ch" : "");
+        if(it[0] === "p"){ d.style.backgroundImage = "url(yeosu-night-sm.jpg)"; d.style.backgroundSize = "420% auto"; d.style.backgroundPosition = it[1] }
+        else { var im = document.createElement("img"); im.src = it[1]; im.alt = ""; im.loading = "lazy"; d.appendChild(im) }
+        var b = document.createElement("b"); b.textContent = it[2]; d.appendChild(b); ring.appendChild(d); T.push(d) });
+      var STEP = 36;
+      function place(){ var tw = T[0].offsetWidth || 150, R = tw*1.9, dy = tw*.34;
+        T.forEach(function(d, i){ d.style.transform = "rotateY(" + (i*STEP) + "deg) translateZ(" + R.toFixed(0) + "px) translateY(" + ((i - T.length/2)*dy).toFixed(0) + "px)" });
+        return dy*T.length }
+      var H = 0;
+      return {el:el, scroll:true, enter:function(){ H = place() }, resize:function(){ H = place() }, draw:function(){
+        if(!H) H = place(); var p = still ? .35 : prog(el);
+        ring.style.setProperty("--sy", ((.5 - p)*H).toFixed(1) + "px"); ring.style.setProperty("--sr", (-p*(T.length - 1)*STEP).toFixed(1) + "deg") }};
+    })();
+
+    // 2. 엑스레이: 렌즈가 지나간 자리만 도면처럼 비춰 보입니다.
+    FX.xr = (function(){
+      var el = $("fxXr"), st = pointer(el);
+      return {el:el, loop:true, draw:function(t){ st.tick(t); var r = Math.max(70, Math.min(150, el.clientWidth*.16));
+        el.style.setProperty("--x", (st.x*100).toFixed(2) + "%"); el.style.setProperty("--y", (st.y*100).toFixed(2) + "%"); el.style.setProperty("--r", r.toFixed(0) + "px") }};
+    })();
+
+    // 9. 물결 드러내기: 지나간 자리에 색이 물감처럼 번졌다가 천천히 사라집니다.
+    FX.lq = (function(){
+      var el = $("fxLq"), cv = el.querySelector("canvas"), im = loadImg("yeosu-night-sm.jpg"), m = document.createElement("canvas"), mc = m.getContext("2d"), px = null, py = null;
+      var st = pointer(el, function(s){ var w = m.width/DPR, h = m.height/DPR, x = s.x*w, y = s.y*h;
+        if(px != null){ var d = Math.hypot(x - px, y - py), n = Math.ceil(d/10); for(var i=1;i<=n;i++) blob(px + (x-px)*i/n, py + (y-py)*i/n) } else blob(x, y); px = x; py = y });
+      function blob(x, y){ var R = Math.max(50, Math.min(110, m.width/DPR*.09)), g = mc.createRadialGradient(x, y, 0, x, y, R);
+        g.addColorStop(0, "rgba(0,0,0,.9)"); g.addColorStop(.6, "rgba(0,0,0,.5)"); g.addColorStop(1, "rgba(0,0,0,0)"); mc.fillStyle = g; mc.beginPath(); mc.arc(x, y, R, 0, 7); mc.fill() }
+      return {el:el, loop:true, draw:function(t){
+        var f = fit(cv), c = f.c; if(m.width !== cv.width || m.height !== cv.height){ m.width = cv.width; m.height = cv.height; mc.setTransform(DPR,0,0,DPR,0,0); px = null }
+        st.tick(t);
+        mc.globalCompositeOperation = "destination-out"; mc.fillStyle = "rgba(0,0,0,.025)"; mc.fillRect(0,0,f.w,f.h); mc.globalCompositeOperation = "source-over";
+        c.clearRect(0,0,f.w,f.h); c.globalCompositeOperation = "source-over"; cover(c, im, f.w, f.h, .6);
+        c.globalCompositeOperation = "destination-in"; c.save(); c.setTransform(1,0,0,1,0,0); c.filter = "blur(8px)"; c.drawImage(m, 0, 0); c.restore(); c.filter = "none"; c.globalCompositeOperation = "source-over" }};
+    })();
+
+    // 7. 이미지 따라오기: 움직이는 곳마다 사진과 캐릭터가 나타났다 사라집니다.
+    FX.tr = (function(){
+      var el = $("fxTr"), pool = [], k = 0, lx = -999, ly = -999;
+      var src = [["p","0% 45%"],["c","char-yong-wave.png"],["p","38% 55%"],["c","char-bong-cheer.png"],["p","72% 48%"],["c","char-duo.png"],["p","92% 62%"],["c","char-3d.webp"],["p","55% 85%"],["p","60% 20%"]];
+      for(var i=0;i<12;i++){ var it = src[i % src.length], d;
+        if(it[0] === "p"){ d = document.createElement("div"); d.className = "ti"; d.style.background = "url(yeosu-night-sm.jpg) " + it[1] + "/460% auto" }
+        else { d = document.createElement("img"); d.className = "ti c"; d.src = it[1]; d.alt = ""; d.loading = "lazy" }
+        el.appendChild(d); pool.push(d) }
+      function spawn(x, y){ var d = pool[k++ % pool.length], s = Math.max(84, Math.min(150, el.clientWidth*.12));
+        d.classList.remove("on", "off"); d.style.setProperty("--s", s + "px"); d.style.setProperty("--tx", x + "px"); d.style.setProperty("--ty", y + "px"); d.style.setProperty("--rot", ((Math.random()-.5)*24).toFixed(0) + "deg");
+        void d.offsetWidth; d.classList.add("on"); clearTimeout(d.__t); d.__t = setTimeout(function(){ d.classList.remove("on"); d.classList.add("off") }, still ? 900 : 520) }
+      var st = pointer(el, function(s){ var x = s.x*el.clientWidth, y = s.y*el.clientHeight; if(Math.hypot(x - lx, y - ly) > 80){ spawn(x, y); lx = x; ly = y } });
+      return {el:el, loop:true, draw:function(t){ st.tick(t) }};
+    })();
+
+    // ▼ 보일 때만 돌리기
+    var raf = 0;
+    function anyLoop(){ for(var key in FX){ var f = FX[key]; if(vis[key] && f.loop && (!f.running || f.running())) return true } return false }
+    function frame(t){ raf = 0; if(!isOpen) return;
+      for(var key in FX){ if(vis[key]) FX[key].draw(t) }
+      if(!still && anyLoop()) raf = requestAnimationFrame(frame) }
+    function kick(){ if(!raf && isOpen) raf = requestAnimationFrame(frame) }
+    FX.gv.kick = kick;
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ var key = e.target.__fx; vis[key] = e.isIntersecting; if(e.isIntersecting && FX[key].enter) FX[key].enter() }); kick() }, {root:box, rootMargin:"120px 0px"});
+    Object.keys(FX).forEach(function(key){ FX[key].el.__fx = key; io.observe(FX[key].el) });
+    var so = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) scramble(e.target) }) }, {root:box, threshold:.6});
+    Array.prototype.forEach.call(box.querySelectorAll("[data-scramble]"), function(h){ so.observe(h) });
+    box.addEventListener("scroll", kick, {passive:true});
+    window.addEventListener("resize", function(){ for(var key in FX) if(FX[key].resize) FX[key].resize(); kick() });
+    window.__jnFx = {open:function(){ isOpen = true; kick() }, close:function(){ isOpen = false }};
+    if(!box.classList.contains("hidden")) window.__jnFx.open();
   })();
 </script>
 </body>
