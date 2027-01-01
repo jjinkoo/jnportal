@@ -89,12 +89,85 @@
   .dim{position:fixed;inset:0;z-index:19;background:rgba(8,20,40,.35)}
   @keyframes up{from{transform:translateY(30px);opacity:0}}
   @media (max-width:400px){.sheet>div{grid-template-columns:84px 1fr}.sheet img{width:84px}}
+
+  /* ▼ 포털 소개(스크롤 줌인·가로 스크롤). 머리글 [소개] 버튼이나 주소 끝 #intro 로 열립니다. 포털 화면은 뒤에서 그대로 열려 있습니다. */
+  #ebtn{flex:none;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);padding:6px 12px;font-size:13px;border-radius:999px}
+  #intro{position:fixed;inset:0;z-index:15;overflow-y:auto;overflow-x:hidden;background:#061a33;color:#f4f7fb;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  #intro .x{position:fixed;top:max(12px,env(safe-area-inset-top));right:14px;z-index:3;display:flex;gap:8px}
+  #intro .x button{padding:8px 14px;font-size:14px;border-radius:999px;background:rgba(6,26,51,.62);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  #intro .x .go{background:#f2b64c;color:#10233d;border-color:#f2b64c;font-weight:700}
+  .in-top{min-height:62vh;display:flex;flex-direction:column;justify-content:flex-end;padding:96px max(6vw,22px) 40px;background:radial-gradient(50% 40% at 85% 0%,rgba(255,196,110,.22),transparent 70%),radial-gradient(45% 45% at 0% 100%,rgba(45,190,180,.16),transparent 70%)}
+  .in-top small{color:#9fd3e6;font-size:14px;letter-spacing:.02em}
+  .in-top h2{margin:14px 0 0;font-size:clamp(30px,5.4vw,68px);line-height:1.18;letter-spacing:-.02em}
+  .in-top h2 em{font-style:normal;color:#f2b64c}
+  .in-top p{margin:18px 0 0;max-width:640px;font-size:16px;line-height:1.7;color:#c9d6e6}
+  .hint{margin-top:34px;font-size:13px;color:#8fa6c2;display:flex;align-items:center;gap:8px}
+  .hint i{width:18px;height:28px;border:2px solid #8fa6c2;border-radius:10px;position:relative}
+  .hint i:after{content:"";position:absolute;left:50%;top:5px;width:4px;height:6px;margin-left:-2px;border-radius:2px;background:#8fa6c2;animation:hint 1.6s infinite}
+  @keyframes hint{to{transform:translateY(9px);opacity:0}}
+  /* 스크롤 줌인 */
+  .zoom{position:relative;height:300vh}
+  .zoom .pin{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .zoom .ph{position:absolute;inset:0;clip-path:inset(var(--it,30%) var(--il,28%) round var(--ir,22px));will-change:clip-path}
+  .zoom .ph img{width:100%;height:100%;object-fit:cover;object-position:center 60%;transform:scale(var(--is,1.18));will-change:transform;display:block}
+  .zoom .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,20,44,.35),rgba(4,20,44,.05) 45%,rgba(4,16,30,.6));opacity:var(--io,0)}
+  .zoom .t1,.zoom .t2{position:absolute;left:0;right:0;text-align:center;padding:0 22px;font-weight:800;letter-spacing:-.02em;font-size:clamp(24px,4.2vw,54px);line-height:1.2}
+  .zoom .t1{top:calc(var(--it,30%) - 1.6em);transform:translateY(var(--ty1,0));opacity:var(--o1,1)}
+  .zoom .t2{bottom:calc(var(--it,30%) - 1.6em);transform:translateY(var(--ty2,0));opacity:var(--o1,1);color:#f2b64c}
+  .zoom .t3{position:relative;z-index:1;text-align:center;padding:0 24px;opacity:var(--o3,0);transform:translateY(var(--ty3,24px))}
+  .zoom .t3 b{display:block;font-size:clamp(26px,4.6vw,60px);line-height:1.2;letter-spacing:-.02em;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+  .zoom .t3 span{display:block;margin-top:14px;font-size:16px;color:#e3ecf6;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+  /* 가로 스크롤 */
+  .hs{position:relative;height:var(--hsh,300vh)}
+  .hs .pin{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,34px);background:linear-gradient(180deg,#061a33,#0a2a52 60%,#0b3358)}
+  .hs .head{padding:0 max(6vw,22px);display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+  .hs .head h3{margin:0;font-size:clamp(24px,3.6vw,44px);letter-spacing:-.02em;line-height:1.2}
+  .hs .head small{color:#9fd3e6;font-size:14px}
+  .hs .cnt{font-size:14px;color:#8fa6c2;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .hs .bar2{margin:0 max(6vw,22px);height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+  .hs .bar2 b{display:block;height:100%;width:calc(var(--hp,0)*100%);background:linear-gradient(90deg,#2dd4bf,#f2b64c)}
+  .track{display:flex;gap:clamp(14px,2vw,24px);padding:0 max(6vw,22px);width:max-content;will-change:transform;transform:translate3d(var(--tx,0px),0,0)}
+  .card{flex:none;width:clamp(250px,28vw,360px);min-height:clamp(250px,40vh,340px);border-radius:20px;padding:26px 24px;display:flex;flex-direction:column;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px rgba(0,0,0,.25)}
+  .card .n{font-size:13px;font-weight:700;color:#f2b64c;letter-spacing:.08em}
+  .card .ic{width:52px;height:52px;border-radius:14px;margin:18px 0 20px;display:grid;place-items:center;font-size:26px;background:rgba(45,212,191,.14);border:1px solid rgba(45,212,191,.35)}
+  .card h4{margin:0 0 10px;font-size:22px;letter-spacing:-.01em}
+  .card p{margin:0;font-size:15px;line-height:1.65;color:#c9d6e6}
+  .card.end{background:linear-gradient(160deg,#f2b64c,#e9974a);color:#10233d;border:0;align-items:flex-start}
+  .card.end img{width:150px;height:auto;margin:6px 0 8px;align-self:center}
+  .card.end p{color:#2b3a4f}
+  .card.end button{margin-top:auto;background:#0a2a52;font-weight:700}
+  .in-end{padding:70px max(6vw,22px) calc(70px + env(safe-area-inset-bottom));text-align:center;background:#0b3358}
+  .in-end p{margin:0 0 18px;color:#c9d6e6}
+  .in-end button{background:#f2b64c;color:#10233d;font-weight:700;padding:12px 26px;border-radius:999px}
+  @media (max-width:760px){
+    .zoom .ph{clip-path:inset(var(--it,32%) var(--il,12%) round var(--ir,18px))}
+    .card{width:78vw;min-height:250px}
+    .hs .cnt{display:none}
+    #intro .x button{padding:7px 12px;font-size:13px}
+  }
+  @media (max-width:480px){#ebtn,#ibtn{padding:5px 10px;font-size:12px}}
+  /* 움직임 줄이기를 켠 기기: 고정·확대 없이 사진은 크게, 카드는 손가락으로 옆으로 넘기기 */
+  @media (prefers-reduced-motion:reduce){
+    .zoom,.hs{height:auto}
+    .zoom .pin,.hs .pin{position:relative;height:auto;min-height:0}
+    .zoom .pin{height:80vh}
+    .zoom .ph{clip-path:none}
+    .zoom .ph img{transform:none}
+    .zoom .ph:after{opacity:1}
+    .zoom .t1,.zoom .t2{display:none}
+    .zoom .t3{opacity:1;transform:none}
+    .hs .pin{padding:60px 0}
+    .track{transform:none!important;width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+    .card{scroll-snap-align:start}
+    .hs .bar2,.hint i:after{display:none}
+  }
 </style>
 </head>
 <body>
 <header>
   <img src="icon-192.png" alt="">
   <div><small>전남대학교 여수창업보육센터</small><h1>전남형청년창업사관학교 입교생 포털</h1></div>
+  <button id="ebtn" type="button" aria-controls="intro">소개</button>
   <button id="ibtn" type="button" class="hidden">앱 설치</button>
 </header>
 <div id="wrap">
@@ -115,6 +188,40 @@
   <div id="slow" class="state hidden"><p>화면이 늦게 열리고 있어요.<br>잠시 뒤 다시 시도해 주세요.</p><button onclick="load()">다시 시도</button></div>
   <div id="offline" class="state hidden"><p>인터넷 연결을 확인해 주세요.</p><button onclick="load()">다시 시도</button></div>
 </div>
+<section id="intro" class="hidden" role="dialog" aria-modal="true" aria-label="입교생 포털 소개" tabindex="-1">
+  <div class="x"><button type="button" class="go" data-close>포털 열기</button></div>
+  <div class="in-top">
+    <small>전남대학교 여수창업보육센터 · 전남형청년창업사관학교</small>
+    <h2>여수에서 시작한 청년 창업,<br><em>입교부터 졸업까지</em> 한곳에서</h2>
+    <p>공지·추천 사업, 출석 문의, 사업비 사전확인, 실적 보고, 증빙 제출을 입교생 포털 한곳에서 처리합니다.</p>
+    <div class="hint"><i></i>아래로 내려 보세요</div>
+  </div>
+  <div class="zoom" id="zoom">
+    <div class="pin">
+      <div class="t1">여수의 밤바다처럼</div>
+      <div class="ph"><img src="yeosu-night.jpg" srcset="yeosu-night-sm.jpg 960w, yeosu-night.jpg 1920w, yeosu-night-xl.jpg 2600w" sizes="100vw" alt="여수 밤바다와 대교 야경" decoding="async"></div>
+      <div class="t2">환하게 시작합니다</div>
+      <div class="t3"><b>청년 창업의 하루를<br>포털 하나로</b><span>입교생과 센터가 같은 화면을 보며 일합니다</span></div>
+    </div>
+  </div>
+  <div class="hs" id="hs">
+    <div class="pin">
+      <div class="head"><div><small>입교생 포털에서 할 수 있는 일</small><h3>필요한 일은 옆으로 넘기며</h3></div><div class="cnt" id="hsc">01 / 08</div></div>
+      <div class="track" id="track">
+        <article class="card"><span class="n">01</span><div class="ic" aria-hidden="true">📢</div><h4>공지·추천 사업</h4><p>센터 공지와 입교생에게 맞는 지원사업 소식을 먼저 확인해요.</p></article>
+        <article class="card"><span class="n">02</span><div class="ic" aria-hidden="true">🗓️</div><h4>출석 문의</h4><p>출석 확인과 궁금한 점을 포털에서 바로 남겨요.</p></article>
+        <article class="card"><span class="n">03</span><div class="ic" aria-hidden="true">🧾</div><h4>사업비 사전확인</h4><p>사업비를 쓰기 전에 센터에 미리 확인받아요.</p></article>
+        <article class="card"><span class="n">04</span><div class="ic" aria-hidden="true">📈</div><h4>실적 보고</h4><p>정해진 실적 보고를 포털에서 바로 올려요.</p></article>
+        <article class="card"><span class="n">05</span><div class="ic" aria-hidden="true">📎</div><h4>증빙 제출</h4><p>증빙 서류를 한곳에 모아 제출하고 진행 상황을 봐요.</p></article>
+        <article class="card"><span class="n">06</span><div class="ic" aria-hidden="true">💳</div><h4>보육료 안내</h4><p>보육료 고지와 납부 기한을 놓치지 않게 알려 드려요.</p></article>
+        <article class="card"><span class="n">07</span><div class="ic" aria-hidden="true">💬</div><h4>1:1 대화·앱 알림</h4><p>센터와 1:1로 묻고, 새 소식은 앱 알림으로 받아요.</p></article>
+        <article class="card end"><span class="n">08</span><img src="char-duo.png" alt="용비와 봉비" loading="lazy"><h4>이제 포털로 들어가요</h4><p>용비·봉비가 입교부터 졸업까지 함께해요.</p><button type="button" data-close>포털 열기</button></article>
+      </div>
+      <div class="bar2"><b></b></div>
+    </div>
+  </div>
+  <div class="in-end"><p>로그인하고 바로 시작하세요.</p><button type="button" data-close>입교생 포털 열기</button></div>
+</section>
 <div id="dim" class="dim hidden"></div>
 <div id="sheet" class="sheet hidden" role="dialog" aria-labelledby="s-title"><div>
   <img id="s-img" src="char-duo.png" alt="용비와 봉비">
@@ -242,6 +349,60 @@
   $("s-no").onclick = function(){ closeSheet(); try{ localStorage.setItem("jnInstallLater", Date.now()) }catch(x){} };
   $("dim").onclick = closeSheet;
   refreshBtn();
+
+  // ▼ 포털 소개: 스크롤 줌인(여수 야경 사진이 화면을 채움) + 가로 스크롤(기능 카드). 소개 안에서만 움직이고, 포털 화면은 건드리지 않습니다.
+  (function(){
+    var box = $("intro"), zoom = $("zoom"), hs = $("hs"), track = $("track"), cnt = $("hsc");
+    var still = matchMedia("(prefers-reduced-motion: reduce)");
+    var raf = 0, hsLen = 0, lastFocus = null;
+    var clamp = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v };
+    var ease = function(t){ return 1 - Math.pow(1 - t, 3) };
+    function size(){
+      if(still.matches){ hs.style.removeProperty("--hsh"); return }
+      hsLen = Math.max(0, track.scrollWidth - box.clientWidth);
+      hs.style.setProperty("--hsh", (box.clientHeight + hsLen) + "px");
+    }
+    function frame(){
+      raf = 0; if(still.matches || box.classList.contains("hidden")) return;
+      var vh = box.clientHeight, top = box.scrollTop, mob = box.clientWidth <= 760;
+      // 줌인: 구간(300vh) 중 앞 2/3 동안 작은 사진이 화면 가득 커짐
+      var zp = clamp((top - zoom.offsetTop) / (zoom.offsetHeight - vh) / 0.66), e = ease(zp);
+      var it = (mob ? 32 : 30) * (1 - e), il = (mob ? 12 : 28) * (1 - e);
+      var z = zoom.style;
+      z.setProperty("--it", it.toFixed(2) + "%"); z.setProperty("--il", il.toFixed(2) + "%");
+      z.setProperty("--ir", (22 * (1 - e)).toFixed(1) + "px"); z.setProperty("--is", (1.18 - .18 * e).toFixed(3));
+      z.setProperty("--io", e.toFixed(3)); z.setProperty("--o1", clamp(1 - zp * 2.2).toFixed(3));
+      z.setProperty("--ty1", (-zp * 60).toFixed(1) + "px"); z.setProperty("--ty2", (zp * 60).toFixed(1) + "px");
+      var t3 = clamp((zp - .75) / .25);
+      z.setProperty("--o3", t3.toFixed(3)); z.setProperty("--ty3", (24 * (1 - t3)).toFixed(1) + "px");
+      // 가로: 세로로 내린 만큼 카드 줄이 왼쪽으로
+      var hp = hsLen ? clamp((top - hs.offsetTop) / hsLen) : 0;
+      track.style.setProperty("--tx", (-hp * hsLen).toFixed(1) + "px");
+      hs.style.setProperty("--hp", hp.toFixed(3));
+      var n = track.children.length, i = Math.min(n, 1 + Math.round(hp * (n - 1)));
+      cnt.textContent = (i < 10 ? "0" : "") + i + " / " + (n < 10 ? "0" : "") + n;
+    }
+    function tick(){ if(!raf) raf = requestAnimationFrame(frame) }
+    function open(){
+      lastFocus = document.activeElement;
+      box.classList.remove("hidden"); box.scrollTop = 0; size(); frame(); box.focus({preventScroll:true});
+      if(location.hash !== "#intro") try{ history.replaceState(null, "", "#intro") }catch(x){}
+    }
+    function close(){
+      box.classList.add("hidden");
+      if(location.hash === "#intro") try{ history.replaceState(null, "", location.pathname + location.search) }catch(x){}
+      if(lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    box.addEventListener("scroll", tick, {passive:true});
+    window.addEventListener("resize", function(){ if(!box.classList.contains("hidden")){ size(); tick() } });
+    if(still.addEventListener) still.addEventListener("change", function(){ size(); tick() });
+    box.addEventListener("keydown", function(e){ if(e.key === "Escape") close() });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-close]"), function(b){ b.onclick = close });
+    $("ebtn").onclick = open;
+    var img = zoom.querySelector("img"); if(img && !img.complete) img.addEventListener("load", function(){ size(); tick() });
+    if(location.hash === "#intro") open();
+    window.__jnIntro = {open:open, close:close};
+  })();
 </script>
 </body>
 </html>
